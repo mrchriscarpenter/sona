@@ -1,0 +1,40 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+config.local.yaml
+config.local.toml
+
+# Local application data
+/.local/
+/recordings/
+/audio/
+/voices/
+/transcripts/
+
+# Temporary and generated files
+/tmp/
+/bin/
+/dist/
+coverage.out
+*.test
+*.prof
+
+# Audio files
+*.wav
+*.mp3
+*.m4a
+
+# Allow deliberately committed test fixtures
+!testdata/**/*.wav
+!testdata/**/*.mp3
+!testdata/**/*.m4a
+
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
