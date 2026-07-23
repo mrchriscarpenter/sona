@@ -1,0 +1,72 @@
+# This file is used to add labels and configure options for the labeler action.
+# For more information, see:
+# https://github.com/actions/labeler
+
+# Add 'feat' label to any PR where the head branch name has a delimiter-separated `feat` section
+feat:
+  - head-branch: ["(^|[./_-])feat([./_-]|$)"]
+
+# Add 'fix' label to any PR where the head branch name has a delimiter-separated `fix` section
+fix:
+  - head-branch: ["(^|[./_-])fix([./_-]|$)"]
+
+# Add 'docs' label to any PR with a change to .md files within the entire repository, and
+# to any PR where the head branch name has a delimiter-separated `docs` section
+docs:
+  - changed-files:
+      - any-glob-to-any-file: "**/*.md"
+  - head-branch: ["(^|[./_-])docs([./_-]|$)"]
+
+# Add 'style' label to any PR where the head branch name has a delimiter-separated `style` section
+style:
+  - head-branch: ["(^|[./_-])style([./_-]|$)"]
+
+# Add 'refactor' label to any PR where the head branch name has a delimiter-separated `refactor` section
+refactor:
+  - head-branch: ["(^|[./_-])refactor([./_-]|$)"]
+
+# Add 'perf' label to any PR where the head branch name has a delimiter-separated `perf` section
+perf:
+  - head-branch: ["(^|[./_-])perf([./_-]|$)"]
+
+# Add 'test' label to any PR where the head branch name has a delimiter-separated `test` section
+test:
+  - head-branch: ["(^|[./_-])test([./_-]|$)"]
+
+# Add 'build' label to any PR where the head branch name has a delimiter-separated `build` section
+build:
+  - head-branch: ["(^|[./_-])build([./_-]|$)"]
+
+# Add 'ci' label to any PR with a change to files within the `.github/workflows` directory, or
+# where the head branch name has a delimiter-separated `ci` section
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ".github/workflows/**"
+  - head-branch: ["(^|[./_-])ci([./_-]|$)"]
+
+# Add 'chore' label to any PR where the head branch name has a delimiter-separated `chore` section
+chore:
+  - head-branch: ["(^|[./_-])chore([./_-]|$)"]
+
+# Add 'revert' label to any PR where the head branch name has a delimiter-separated `revert` section
+revert:
+  - head-branch: ["(^|[./_-])revert([./_-]|$)"]
+
+# Add 'github actions' label to any PR with a change to files within the `.github/workflows` directory
+"github actions":
+  - changed-files:
+      - any-glob-to-any-file: ".github/workflows/**"
+
+# Add 'dependencies' label to any PR with a change to `go.mod` or `go.sum`
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "go.mod"
+          - "go.sum"
+
+# Add 'config' label to any PR with a change to configuration files
+config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/**/*"
+          - ".gitignore"
